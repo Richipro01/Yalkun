@@ -1848,9 +1848,7 @@
           <button type="button" class="backup-btn" id="saveCloudBtn">Сохранить облако</button>
           <button type="button" class="backup-btn" id="syncFirebaseBtn">Синхр. текст</button>
         </div>
-        <p class="install-guide">
-          После включения фото и видео уходят сразу в <strong>Cloudinary</strong>, а на телефоне остаётся только лёгкая текстовая ссылка (~0.1 КБ вместо мегабайтов). В бесплатном тарифе Cloudinary не нужна банковская карта.
-        </p>
+
       </div>
 
             <div class="card" id="storageManagerCard">
@@ -1866,7 +1864,7 @@
           </div>
         </div>
         <div class="install-guide" style="margin-top:6px;">
-          <strong>Качество сжатия новых фото</strong> (видео не сохраняется, чтобы не забивать память):
+          <strong>Качество сжатия локальных фото:</strong>
         </div>
         <div class="quality-row" id="qualityRow">
           <button type="button" class="quality-btn" data-qmode="lite"><strong>Мини</strong>640px · ~40 КБ</button>
@@ -1878,7 +1876,7 @@
           Пересжать старые фото под выбранный режим
         </button>
         <div class="install-guide" style="margin-top:10px;">
-          <strong>Освободить место от старых фото</strong> (весь текст, даты и теги остаются навсегда):
+          <strong>Очистить старые локальные фото:</strong>
         </div>
         <div class="clean-row">
           <button type="button" class="clean-chip" data-cleandays="30">Фото старше 30 дн.</button>
@@ -1887,16 +1885,7 @@
         </div>
       </div>
 
-            <div class="card">
-        <div class="composer-title" style="margin-bottom:4px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          Иконка без значка Google / Chrome
-        </div>
-        <p class="install-guide">
-          Чтобы на рабочем столе телефона была <strong>чистая картинка-иконка</strong> без маленького значка браузера, откройте архив на <strong>HTTPS</strong> (например, через GitHub Pages) в Chrome и нажмите <strong>«Установить приложение»</strong> (не «Добавить ярлык»). На iPhone в Safari нажмите <strong>«Поделиться» → «На экран „Домой“»</strong>.
-        </p>
-      </div>
-    </section>
+          </section>
   </main>
 
   <!-- Bottom Navigation -->
@@ -1961,7 +1950,20 @@
       let selectedDate = toDateKey(new Date());
       let calYear = new Date().getFullYear();
       let calMonth = new Date().getMonth();
+      const UI_STATE_KEY = 'worklog_ui_state_v1';
       let activeTab = 'viewDay';
+      try {
+        const ui = JSON.parse(localStorage.getItem(UI_STATE_KEY) || '{}');
+        if (ui.activeTab && ['viewDay', 'viewCalendar', 'viewArchive'].includes(ui.activeTab)) {
+          activeTab = ui.activeTab;
+        }
+        if (ui.selectedDate && /^\d{4}-\d{2}-\d{2}$/.test(ui.selectedDate)) {
+          selectedDate = ui.selectedDate;
+          const sd = parseDateKey(selectedDate);
+          calYear = sd.getFullYear();
+          calMonth = sd.getMonth();
+        }
+      } catch (e) {}
 
       // Workday color marks state: { 'YYYY-MM-DD': { color: '#10b981', mult: 1|2, cleared?: true } }
       const DAYMARKS_KEY = 'worklog_daymarks_v1';
@@ -1984,7 +1986,7 @@
 
       // Composer state
       const CLOUD_KEY = 'worklog_cloud_cfg_v1';
-      let cloudCfg = { enabled: false, cloudName: '', uploadPreset: '', firebaseDbUrl: '' };
+      let cloudCfg = { enabled: true, cloudName: 'a18gef9a', uploadPreset: 'Yalkun_pro', firebaseDbUrl: '' };
       try {
         const rawC = localStorage.getItem(CLOUD_KEY);
         if (rawC) cloudCfg = Object.assign(cloudCfg, JSON.parse(rawC));
@@ -3119,7 +3121,7 @@
         const approxBytes = JSON.stringify(allEntries).length;
         const approxMb = (approxBytes / (1024 * 1024)).toFixed(2);
         document.getElementById('dbStatsText').textContent =
-          `В базе: ${allEntries.length} ${pluralRu(allEntries.length, 'запись', 'записи', 'записей')}, ${totalPhotos} фото (~${approxMb} МБ). Всё хранится на этом устройстве.`;
+          `В базе: ${allEntries.length} ${pluralRu(allEntries.length, 'запись', 'записи', 'записей')}, ${totalPhotos} фото (~${approxMb} МБ).`;
         document.getElementById('storageBadge').textContent =
           useFallbackLS ? `Локально · ${allEntries.length} зап.` : `Оффлайн база · ${allEntries.length} зап.`;
         updateStorageUI(approxBytes);
@@ -3241,12 +3243,24 @@
         renderArchive();
       }
 
+      function saveUiState() {
+        try {
+          localStorage.setItem(UI_STATE_KEY, JSON.stringify({
+            activeTab,
+            selectedDate,
+            searchQuery,
+            searchSort
+          }));
+        } catch (e) {}
+      }
+
       // Tabs
       function switchTab(tabId) {
         activeTab = tabId;
         document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === tabId));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
         document.getElementById('dateBar').style.display = tabId === 'viewArchive' ? 'none' : 'flex';
+        saveUiState();
         if (tabId === 'viewCalendar') renderCalendar();
         if (tabId === 'viewArchive') renderArchive();
       }
@@ -3639,18 +3653,21 @@
 
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        saveUiState();
         renderArchive();
       });
 
       document.getElementById('searchClearBtn').addEventListener('click', () => {
         searchQuery = '';
         document.getElementById('searchInput').value = '';
+        saveUiState();
         renderArchive();
       });
 
       document.getElementById('searchSortBtn').addEventListener('click', (e) => {
         searchSort = searchSort === 'desc' ? 'asc' : 'desc';
         e.currentTarget.textContent = searchSort === 'desc' ? 'Сначала новые' : 'Сначала старые';
+        saveUiState();
         renderArchive();
       });
 
@@ -3791,6 +3808,18 @@
         try {
           if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
         } catch (e) {}
+        try {
+          const ui = JSON.parse(localStorage.getItem(UI_STATE_KEY) || '{}');
+          if (typeof ui.searchQuery === 'string') {
+            searchQuery = ui.searchQuery;
+            document.getElementById('searchInput').value = searchQuery;
+          }
+          if (ui.searchSort === 'asc' || ui.searchSort === 'desc') {
+            searchSort = ui.searchSort;
+            document.getElementById('searchSortBtn').textContent = searchSort === 'desc' ? 'Сначала новые' : 'Сначала старые';
+          }
+        } catch (e) {}
+        switchTab(activeTab);
         renderAll();
       }
       init();
