@@ -1537,6 +1537,57 @@
       font-size: 14px;
     }
 
+    /* Settings Sheet Modal */
+    .settings-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .settings-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .settings-sheet .card {
+      box-shadow: none;
+      margin-bottom: 12px;
+    }
+    .settings-sheet .card:last-child {
+      margin-bottom: 0;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1620,8 +1671,8 @@
         <button class="icon-btn" id="readDayBtn" title="Озвучить весь день" aria-label="Озвучить весь день">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
         </button>
-        <button class="icon-btn" id="quickExportBtn" title="Скачать резервную копию" aria-label="Скачать резервную копию">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <button class="icon-btn" id="openSettingsBtn" title="Настройки" aria-label="Настройки">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
     </div>
@@ -1799,7 +1850,63 @@
 
       <div id="searchResultsList"></div>
 
-      <div class="card" style="margin-top: 16px;">
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Навигация">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="viewDay" id="tabDayBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>День</span>
+      </button>
+      <button class="nav-btn" data-tab="viewCalendar" id="tabCalBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Календарь</span>
+      </button>
+      <button class="nav-btn" data-tab="viewArchive" id="tabArchiveBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Поиск</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Закрыть">×</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Фото записи" />
+      <div class="lightbox-bar">
+        <button class="mini-btn" id="lightboxPrevBtn">‹ Назад</button>
+        <span id="lightboxCaption"></span>
+        <button class="mini-btn" id="lightboxNextBtn">Далее ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-label="Подтверждение удаления">
+    <div class="confirm-card">
+      <h3>Удалить запись?</h3>
+      <p id="confirmModalText">Запись и прикреплённые к ней фото будут удалены без возможности отмены.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirmCancelBtn" style="padding:10px 14px;">Отмена</button>
+        <button class="btn-danger" id="confirmOkBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Backup, Cloud, Storage Manager) -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Настройки">
+    <div class="settings-sheet">
+      <div class="settings-head">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Настройки
+        </h3>
+        <button type="button" class="settings-close" id="closeSettingsBtn" aria-label="Закрыть настройки">×</button>
+      </div>
+      <div class="card">
         <div class="composer-title" style="margin-bottom:4px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
           Резервная копия и отчёт
@@ -1885,50 +1992,7 @@
         </div>
       </div>
 
-          </section>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Навигация">
-    <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="viewDay" id="tabDayBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-        <span>День</span>
-      </button>
-      <button class="nav-btn" data-tab="viewCalendar" id="tabCalBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>Календарь</span>
-      </button>
-      <button class="nav-btn" data-tab="viewArchive" id="tabArchiveBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <span>Поиск и копия</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Photo Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фото">
-    <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Закрыть">×</button>
-    <div class="lightbox-inner">
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Фото записи" />
-      <div class="lightbox-bar">
-        <button class="mini-btn" id="lightboxPrevBtn">‹ Назад</button>
-        <span id="lightboxCaption"></span>
-        <button class="mini-btn" id="lightboxNextBtn">Далее ›</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Confirm Delete Modal -->
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-label="Подтверждение удаления">
-    <div class="confirm-card">
-      <h3>Удалить запись?</h3>
-      <p id="confirmModalText">Запись и прикреплённые к ней фото будут удалены без возможности отмены.</p>
-      <div class="confirm-actions">
-        <button class="btn-secondary" id="confirmCancelBtn" style="padding:10px 14px;">Отмена</button>
-        <button class="btn-danger" id="confirmOkBtn">Удалить</button>
-      </div>
-    </div>
+          </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -2341,7 +2405,7 @@
 
           if (isVid) {
             if (!cloudOn) {
-              showToast('Для видео сначала включите «Облако» во вкладке «Поиск и копия», чтобы не забивать память', 4000);
+              showToast('Для видео сначала включите «Облако» в меню «Настройки ⚙️», чтобы не забивать память', 4000);
               continue;
             }
             try {
@@ -3603,7 +3667,7 @@
       document.getElementById('cameraBtn').addEventListener('click', () => document.getElementById('cameraInput').click());
       document.getElementById('videoBtn').addEventListener('click', () => {
         if (!isCloudReady()) {
-          showToast('Для видео включите «Облако» во вкладке «Поиск и копия»', 3500);
+          showToast('Для видео включите «Облако» в меню «Настройки ⚙️»', 3500);
           return;
         }
         document.getElementById('videoInput').click();
@@ -3639,7 +3703,19 @@
         speakText(summary, 'DAY_' + selectedDate, e.currentTarget);
       });
 
-      document.getElementById('quickExportBtn').addEventListener('click', exportBackupJSON);
+      function openSettingsModal() {
+        updateStorageUI(JSON.stringify(allEntries).length);
+        renderCloudUI();
+        document.getElementById('settingsModal').classList.add('open');
+      }
+      function closeSettingsModal() {
+        document.getElementById('settingsModal').classList.remove('open');
+      }
+      document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') closeSettingsModal();
+      });
       document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJSON);
       document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('importJsonInput').click());
       document.getElementById('importJsonInput').addEventListener('change', (e) => {
@@ -3762,6 +3838,7 @@
         if (e.key === 'Escape') {
           closeLightbox();
           closeConfirmDelete();
+          closeSettingsModal();
         }
       });
 
